@@ -1,0 +1,700 @@
+vagrant
+
+
+Always run in order
+
+1. start docker
+>sudo systemctl start docker
+
+2.start Kubernetes(Kubernetes cluster) this actually starts kubernetes
+>minikube start --driver=docker
+
+3.verify 
+>kubectl get nodes (kubectl does not start anything ,It is just a command tool)
+
+output:
+minikube Ready control-plane
+
+if error:
+connection refused  //means minikube not started
+>minikube status
+host:Running
+kubelet:Running
+apiserver:Running
+
+------------------------------------------------------------------------------------------
+
+First I 
+
+“I use nohup java -jar jenkins.war & so Jenkins runs as a background process and continues even after terminal is closed.”
+
+nohup java -jar jenkins.war --httpPort=8080 > jenkins.log 2>&1 &
+
+👉 Meaning:
+
+nohup → runs even after terminal closed
+& → runs in background
+jenkins.log → stores logs
+[1] 6467 → Process ID (PID = 6467)
+
+✔ Jenkins is now running in background
+-------------------------------------------------------------------------------------------
+
+1. start Jenkins (Foreground)
+java  -jar Jenkins.war --httpport=8080
+what happen:
+Jenkins run in terminal
+logs visible live
+stops when you press ctrl+c
+
+use this for debugging
+
+2. start Jenkins(background) best
+nohup java -jar jenkins.war --httpPort=8080 > jenkins.log 2>&1 &
+
+what happen:
+Runs in background
+terminal free
+logs saved in Jenkins.log
+
+check Jenkins Running
+>ps -ef|grep Jenkins
+If running -you will see Java process
+
+open Jenkins UI
+http://localhost:9000
+
+Get Admin Password
+cat ~/.Jenkins/secrets/initialAdminPassword
+
+stop Jenkins
+pkill -f Jenkins
+or
+kill -9 <PID>
+
+
+
+-------------------------------------------------------------------------------------------
+Verify Jenkin is running
+
+ps -ef |grep Jenkins
+
+you should see:
+nohup java -jar jenkins.war --httpPort=8080
+
+First I start Docker then I start Minikube using Docker driver and then I verify using kubectl get nodes
+
+Bonus Tips:
+
+1.check pods
+kubectl get pods -A
+
+2.open dashboard 
+minikube dashboard
+
+3. Get service URL
+minikube service <service-name>
+
+4.minikube stop
+
+>minikube status
+host:Running
+kubectl:Running
+apiServer:Running
+
+--------------------------------------------------------------------------------------------
+
+1.Start Docker
+
+start Docker service
+>audo systemctl start docker
+
+Enable docker(auto star on boot)
+>sudo systemctl enable docker
+
+check status
+>sudo systemctl status docker
+output:
+Active:active (running)
+
+Test Docker
+>docker run hello-world
+
+------------------------------------------------------------------------------------------
+2.start Minikube (Kubernetes cluster)
+this actually starts Kubernetes
+
+start Minikube
+>minikube start --driver=docker //recommended || minikube start --driver=docker --memory=1400mb --cpus=1  || minikube start 
+
+check status
+minikube status
+
+output:
+host:Running
+kubelet: Running
+apiserver: Running
+
+stop minikube:
+>minikube stop
+
+delete broken cluster
+minikube delete
+
+.minikube ip
+192.168.49.2
+
+vm private ip
+>ip a
+192.168.56.10
+
+
+---------------------------------------------------------------------------------------
+3.kubectl
+kubectl does not start anything
+It is just command tool
+
+verify cluster connection
+>kubectl get nodes
+
+output:
+minikube Ready control-plane
+
+if error:
+connection refused
+means: minikube not started
+
+-----------------------------------------------------------------------------------------
+
+tool              command
+Java           java -version
+JavaC          java -version
+Jenkins(WAR)   java -jar Jenkins.war --version
+
+Docker         docker --version
+kubectl        kubectl version
+Minikube       minikube version
+cluster        kubectl get nodes
+
+
+---------------------------------------------------------
+
+
+read docker related security issue so remove this line and create separate file ,you can read
+------------------------------------------------------------
+vagrant reload //after update vagrant file
+vagrant up 
+vagrant ssh
+vagrant halt /
+vagrant destroy -f //then conform cm is removed from virtualbox (fore cleanup) then start fresh "vagrant up"
+
+----------------------------------------------------------------------------------------------------------------------------------------
+⚠️ Important Conclusion
+👉 This line is not useful for NodePort:
+Ruby
+config.vm.network "forwarded_port", guest: 30007, host: 30007
+You can safely ignore/remove it.
+
+
+✅ Correct Ways to Access Your App
+---------------------------------------
+✔ Method 1 (Recommended for your setup)
+Use Minikube IP:
+
+Plain text
+http://192.168.49.2:30007
+
+----------------------------------
+✔ Method 2 (kubectl port-forward)
+
+>kubectl port-forward svc/html-service 3333:80
+Then access:
+
+http://192.168.56.10:3333
+or
+
+http://localhost:3333
+------------------------------------------------------
+✔ Method 3 (Best with Vagrant)
+
+Forward the port-forwarded port:
+Run:
+>kubectl port-forward svc/html-service 3333:80 --address 0.0.0.0
+Then Vagrant forwarding will work:
+
+Ruby
+config.vm.network "forwarded_port", guest: 3333, host: 3333
+
+--------------------------------------------------------
+🔥 Pro Tip (Very Important)
+If you want NodePort to behave like localhost access:
+👉 You must access via:
+Plain text
+http://192.168.49.2:30007
+
+----------------------------------------
+✅ What your Vagrant config does now
+You added:
+
+🎯 Final Summary
+Jenkins port forwarding ✅ works (normal service)
+NodePort forwarding ❌ not effective via Vagrant
+Use:
+Minikube IP → NodePort
+kubectl port-forward → local testing
+
+
+config.vm.network "forwarded_port", guest: 3333, host: 3333, auto_correct: true
+👉 This means:
+Anything running inside VM on port 3333
+
+Will be accessible from host at:
+http://localhost:3333\
+
+
+⚠️ Important: This only works if something is listening on VM port 3333
+Right now your command:
+
+>kubectl port-forward svc/html-service 3333:80
+
+👉 This creates a listener on:
+>127.0.0.1:3333 (inside VM)
+So now chain becomes:
+
+Kubernetes service → VM localhost:3333 → Vagrant forward → Host localhost:3333
+
+✅ Now what you should do
+
+Step 1: Restart Vagrant
+>vagrant reload
+Step 2: SSH into VM
+>vagrant ssh
+
+Step 3: Run port-forward (VERY IMPORTANT)
+
+>kubectl port-forward svc/html-service 3333:80 --address 0.0.0.0
+👉 This ensures it listens on all interfaces, not just 127.0.0.1
+
+
+Step 4: Access from your HOST machine browser
+Plain text
+http://localhost:3333
+
+-------------------------------------------------------------------------------------------
+
+
+🔴 Common mistake (why it was not working earlier)
+You previously ran:
+
+kubectl port-forward svc/html-service 3333:80
+👉 This binds only to:
+
+127.0.0.1
+👉 Vagrant forwarding may not reach it reliably unless exposed.
+
+Browser (Host)
+   ↓
+localhost:3333
+   ↓ (Vagrant forwarding)
+VM:3333
+   ↓ (kubectl port-forward)
+Kubernetes Service
+
+-------------------------------------------------
+🔹 What does --address 0.0.0.0 mean?
+When you run:
+
+>kubectl port-forward svc/html-service 3333:80 --address 0.0.0.0
+
+👉 You are telling Kubernetes:
+“Listen on all network interfaces, not just localhost.”
+
+---------------------------------------------------------------------
+🔍 Default behavior (without --address)
+
+>kubectl port-forward svc/html-service 3333:80
+It binds to:
+
+127.0.0.1:3333 (localhost only)
+👉 Accessible only inside the VM
+👉 Not accessible via VM IP or Vagrant forwarding reliably
+
+-----------------------------------------------------------------
+🔥 With --address 0.0.0.0
+It binds to:
+0.0.0.0:3333
+👉 This means:
+
+Accept connections from:
+localhost (127.0.0.1)
+VM IP (192.168.56.10)
+Any interface
+
+📌 Simple analogy
+127.0.0.1 → “Only me (this machine) can access”
+0.0.0.0 → “Anyone who can reach this machine can access”
+🎯 Why you need it in your setup
+
+Because your flow is:
+Host Browser → Vagrant Forwarding → VM → kubectl port-forward
+👉 Vagrant needs the port to be accessible beyond just localhost inside VM.
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+💡 Simple Rule
+Use NodePort → for Kubernetes service exposure
+Use kubectl port-forward → for local development/testing
+Use Ingress/LoadBalancer → for production
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+. App not redeployed after HTML change
+If your HTML is inside Docker/K8s:
+👉 You must rebuild and redeploy your container:
+Bash
+docker build -t your-image .
+docker push your-image
+kubectl rollout restart deployment html-app
+(or however your pipeline deploys)
+
+
+curl http://192.168.49.2:30007 → HTML response
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My App</title>
+</head>
+<body>
+    <h1>Hello from CI/CD Pipeline 🚀</h1>
+</body>
+</html>
+
+✅ 4. Check Minikube IP accessibility
+From your host (Windows PowerShell):
+PowerShell
+ping 192.168.49.2
+If ping fails → the IP is not reachable from host network.
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+✅ Why this happens
+192.168.49.2 is typically a Minikube internal IP (virtual network).
+Your browser (on Windows host) cannot directly reach it unless:
+Routing is correct, OR
+You use minikube tunnel, OR
+You use minikube service with port forwarding
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🚀 What is minikube tunnel?
+👉 It creates a network route so your Kubernetes services get a real external IP.
+Instead of:
+Plain text
+192.168.49.2:30007 (NodePort)
+You get:
+
+
+EXTERNAL-IP (like real server)
+🔴 Important Change Needed
+Your current service is:
+
+YAML
+type: NodePort
+
+👉 For tunnel, you must change it to:
+
+YAML
+type: LoadBalancer
+----------------------------------------------
+✅ Step-by-step setup
+
+✔ Step 1: Update service.yaml
+Change this:
+YAML
+spec:
+  type: LoadBalancer
+
+---------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: html-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: html-app
+  ports:
+    - port: 80
+      targetPort: 80
+-------------------------
+👉 Remove nodePort
+--------------------------
+✔ Step 2: Apply changes
+
+>kubectl apply -f service.yaml
+-------------------------------------
+✔ Step 3: Check service
+
+>kubectl get svc
+
+Initially:
+EXTERNAL-IP: <pending>
+--------------------------------------------
+✔ Step 4: Start tunnel (IMPORTANT)
+Run inside VM:
+
+>sudo minikube tunnel
+---------------------------------------------
+👉 Keep this terminal open
+✔ Step 5: Check again
+
+>kubectl get svc
+
+Now you should see:
+EXTERNAL-IP: 10.x.x.x  (or similar)
+-------------------------------------------------
+✔ Step 6: Open in browser
+Plain text
+http://<EXTERNAL-IP>
+👉 No port needed (uses port 80)
+-------------------------------------------------------
+
+🎯 What happens internally
+
+Browser → External IP → Tunnel → Kubernetes Service → Pod
+👉 Looks like real cloud LoadBalancer
+⚠️ Important Notes
+minikube tunnel requires sudo
+Keep it running (like port-forward)
+Works only while tunnel is active
+
+---------------------------------------------------------------------
+🧠 Interview Point
+If asked:
+How do you simulate LoadBalancer locally?
+Answer: 👉 Use Minikube Tunnel
+✅ Summary
+Change service → LoadBalancer
+Run → minikube tunnel
+Get external IP
+Access directly via browser
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Diff between  prot forward and minikube tunnel
+
+🔹 1. kubectl port-forward / minikube service
+✅ What it does
+Creates a temporary tunnel from your local machine to a service/pod
+Example:
+
+>kubectl port-forward svc/html-service 3333:80
+
+👉 Access:
+http://localhost:3333
+
+🔧 How it works
+Browser → localhost → kubectl → Kubernetes Service → Pod
+
+-----------------------------------------------------------------------------
+✅ Pros
+Very simple
+No YAML changes needed
+Works instantly
+Good for debugging
+❌ Cons
+Temporary (stops when terminal closes)
+Only local access
+Not production-like
+Needs manual command every time
+
+--------------------------------------------------------------------------------------------------------------------------------
+🔹 2. minikube tunnel
+✅ What it does
+Creates a real external IP (like cloud LoadBalancer)
+
+👉 Requires:
+YAML
+type: LoadBalancer
+
+🔧 How it works
+Plain text
+Browser → External IP → Tunnel → Kubernetes Service → Pod
+
+-----------------------------------------------------------
+✅ Pros
+Realistic (like AWS/GCP LoadBalancer)
+No port numbers needed
+Cleaner URL (port 80)
+Better for demos/interviews
+❌ Cons
+Requires sudo
+Must keep tunnel running
+Slightly more setup
+Needs service type change
+
+-------------------------------------------------------------------------------------------------
+🎯 When to use what?
+✅ Use Port Forward when:
+Testing quickly
+Debugging
+Learning basics
+
+-----------------------------
+✅ Use Minikube Tunnel when:
+Simulating real-world setup
+Demonstrating project
+
+---------------------------------------
+Interview explanation
+Learning LoadBalancer
+💡 Simple analogy
+Port-forward = USB cable (temporary connection)
+Tunnel = WiFi router (proper network aceess)
+-------------------------------------------------------------------------------
+
+🔥 Side-by-side comparison
+
+| Feature              | Port Forward   | Minikube Tunnel            |
+| -------------------- | -------------- | -------------------------- |
+| Setup                | Easy           | Medium                     |
+| Access               | localhost:port | External IP                |
+| Persistent           | ❌ No          |  ❌ (needs running tunnel)|
+| Production-like      | ❌             | ✅                        |
+| Requires YAML change | ❌             | ✅ (LoadBalancer)         |
+| Use case             | Debugging      | Real deployment simulation |
+
+
+-----------------------------------------------------------------------
+🚀 For your project (best approach)
+Since you're building CI/CD + Kubernetes project:
+👉 Show BOTH:
+Port-forward (for debugging)
+Tunnel (for real deployment dem
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Option 3: Advanced (Not recommended for beginners)
+Use bridge networking
+Run Kubernetes directly on Vagrant IP network
+Or configure Ingress + MetalLB
+👉 This is complex and not needed for your current setup
+
+🔹 Key Concept (Important for interviews)
+Vagrant IP = VM networking layer
+Minikube IP = Kubernetes node network
+NodePort = exposes service on Kubernetes node IP
+These are separate layers
+
+
+Final Conclusion
+❌ You cannot make NodePort bind to 192.168.56.10 directly
+✅ You must expose it using:
+Port forwarding (recommended)
+Or access via Minikube IP inside VM
+
+----------------------------------------------------------------------
+
+🔹 1. Bridge Networking (What it does)
+
+Normally your Vagrant VM has:
+NAT network
+Private network (192.168.56.10)
+With bridge networking: 👉 Your VM behaves like a real machine on your LAN
+So it gets an IP like:
+192.168.1.X (from your router)
+
+
+Example in Vagrantfile:
+Ruby
+config.vm.network "public_network"
+
+Then your VM is directly reachable from your host and other devices.
+
+🔹 But does this solve NodePort issue?
+Partially:
+Minikube still runs inside the VM
+NodePort will still bind to Minikube node IP
+But now the VM itself is reachable from your host network
+👉 So access becomes easier, but Kubernetes networking is still separate.
+
+----------------------------------------------------------------------------------------------
+🔹 2. MetalLB (Real Kubernetes LoadBalancer)
+By default:
+Kubernetes LoadBalancer services don’t work in bare metal / Minikube
+
+👉 MetalLB solves this by assigning external IPs
+
+How it works:
+You install MetalLB in cluster
+
+Define an IP pool (from your LAN, e.g. 192.168.56.200-192.168.56.210)
+Kubernetes assigns a real external IP
+
+Example service:
+YAML
+type: LoadBalancer
+
+Then:
+EXTERNAL-IP: 192.168.56.200
+👉 You can open it directly in browser:
+http://192.168.56.200
+
+-----------------------------------------------------------------------------------------
+🔹 3. Ingress (Production-style routing)
+Instead of using ports like 30007, you use:
+Domain-based routing
+Single entry point
+
+Example:
+http://html-app.local
+Ingress routes traffic to your service internally.
+
+-----------------------------------------------------------------------------------
+
+
+🔹 Comparison (Simple)
+| Approach                | Complexity | Use Case                       |
+| ----------------------- | ---------- | ------------------------------ |
+| NodePort + Port Forward | Easy       | Local dev / your current setup |
+| Bridge Network          | Medium     | VM behaves like real machine   |
+| MetalLB                 | Advanced   | Bare-metal LoadBalancer        |
+| Ingress                 | Advanced   | Production routing             |
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+💡 Interview-ready insight
+If interviewer asks:
+“How do you expose Kubernetes services in bare metal?”
+You can answer:
+NodePort (simple)
+Ingress (production routing)
+MetalLB (LoadBalancer on bare metal)
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

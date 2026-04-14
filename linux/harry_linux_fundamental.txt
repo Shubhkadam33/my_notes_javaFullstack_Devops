@@ -1,0 +1,399 @@
+if you have already Linux machine then no need to install box
+ 
+                                  In running
+host window -------> virtual box -----------> Gest OS(Ubuntu)
+
+window-host OS ,your main real OS ,install directly on your pc/Laptop
+Linux(ubuntu) -Guest OS ,Running inside virtual box ,not install directly on hardware
+
+if already your laptop slow then after running virtual OS in virtual box that is directly impact on main OS because this virtual machine also consume memory so ajun latop slow honar tumcha
+       if your actual machine is Ubuntu that time your ubantu fast chlega
+
+
+if yout Ram is jast then VM mai kam krne mai mza aayega
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+virtual box -Hypervisor
+>software is the host OS and Ubuntu Linux is running as guest OS System inside Virtual hypervisor
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Linux was introduced in 1991 by Linux Torvalds ,who developed the Linux kernel (core of Linux)
+
+before introduced Linux we use Unix is not free of cost  but open source
+
+Linux developer wanted to changes inside Unix OS but it its is already paid that why
+                          Linus use Unix code and build different Customized /distributed form of Unix -----> they give name "Linux"
+
+after long time Linux become large community
+
+every one give contribution for Linux improvement like you can give suggestion ,if that suggestion good then they can apply and do changes
+
+Linux is Open source
+                |
+koi bhi aake isame modify kr sakta hai ,if your suggestion is good they review if ok then definitely chages apply on Linux
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Linux community person use Linux code and created another customizes OS  ,you can say distributed of Linux
+
+like Ubuntu (Lubuntu ,Xubuntu) ,RedHat ,CentOS ,Fedora ,Kali Linux(used for ethical hacking and cybersecurity) ,MacOS ,Parrot OS ,Linux mint
+
+thode thode changes ke sath alag Linux bnaye
+              you can say modify version of Linux /customize version of Linux /distributed version of Linux
+ 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Linux is OS and we can use desktop version of ubantu(GUI based)  and server version (CLI)
+
+GUI -you can create file ,folder ,delete folder in simple way ,directly click on icon
+        but many server does not have any GUI they have only CLI that time you can give instruction to server throw CLI and CLI more secure that GUI
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+There is two type of interface
+1)CLI -command line interface
+
+preferred by developer ,Devops ,server
+CLI -based system
+  Linux System
+  AWSvEC2 Linux
+  Docker Containers
+
+2)GUI -Graphical User interface
+   use mouse +window +icons
+clicking folder
+Drag and Drop files
+Setting ,brower APP
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+diff between Window and Linux
+
+1)window have command line interface (CLI) as well as Graphical user interface (GUI)
+    but Window mainly focus on GUI
+
+Ubuntu -both can use CLI ,GUI   but focus on CLI
+
+2)depend on scenario like kuch chijo mai CLI best and  kuch chijo mai GUI best
+
+3)GUI- we can see folder -right click --> rename
+  CLI -mv old_folder New_Folder
+
+4) In whindow there diff diiff drive like C,D,E,F
+     In Linux file system that is tree structure
+
+5) touch  .happy  //create empty hidden file
+    Linux -after . what we write that are  hidden file
+    winnow after . what we write that are  extension
+
+6) In window at a time only one user use
+   In Linux at a time multiple user use
+
+7) In window limited customization and it paid
+    Linux have no limit and it is free of cost
+
+8) window is less secure
+   Linux is secure
+
+9) window is not case sensitive at while we create folder/file
+   Linux is  case sensitive at while we create folder/file
+
+   eg  touch harry.txt , touch Harry.txt //it will give this file exit -window
+       touch  harry.txt , touch Harry.txt ,hRarY.txt  //valid in linux
+
+ 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Linux command
+
+1) ls -It will return list of content in directory ,child kon kon hai
+2) pwd -print/present working directory (In which folder you present currently that path) ,parent kon hai ,if you want to see "absolute path" of any directory
+   > /home/harry/project
+        project
+         |------ p.java
+ 
+3) cd- change directory
+  cd bin ---> relative path
+  cd /bin ----> absolute path
+  cd .. --> back previous path
+
+Use "tab" to autocomplete
+ eg :  cd Dow then tab
+        Downloads / -automatic so you can save time
+
+4)mkdir project
+       means make directory /New folder create
+
+mai termial(CLI) se command krta hu so aap paralley GUI mai chages dekh sakte ho
+
+5) touch 1.txt --> create empty file
+
+6) mv 1.txt this/    //I want to move file in another location ,cut and paste
+       ans:
+    then check this
+
+     shubham
+_______|_______
+|             |
+this         10.txt
+ |
+1.txt
+
+
+7) cp 10.txt this/
+ copy and paste
+
+                    shubham
+               _______|_______
+               |             |
+             this          10.txt
+            __|___
+           |      |
+           1.txt  10.txt
+
+
+eg.2
+
+  cp /home/shubham/harry/s6.txt /
+    |_________________________|
+             copy s6.txt and paste in /
+
+/ -means root dir
+
+yoy can not create folder in root directorty becuse your are regular user ,they dont have root user privilege
+
+eg 3.
+  cp /home/shubham/harry/s6.txt /home/shubham
+
+save for mv command
+
+
+8)
+
+                                        shubham
+                     _____________________|____________________________
+                     |            |              |                |
+                    D1            D2            D3                D4
+                   __|_______
+                   |    |   |
+                  D1    D2  D3
+                     ____|__
+                     |     |
+                     D2    D3
+
+
+>ls   
+D1,D2,D3
+
+>ls -r           //r- recursive  means dir ke under dir ke under dir ke under
+D1,D2,D3
+./D1
+1)D1 2)D2 3)D3
+/D2
+1)D2 2)D3
+
+
+9) touch  .happy  //create empty hidden file
+
+10) ls -a    //if you want to return hidden file as well as normal file
+
+1.txt  2.txt .harry
+
+11) ls -lart   ,ls -a ,ls -r ,ls-t   check this
+
+12)clear   //clear command
+
+13)  history return all previous command ,that why se not write sensive data /password in command
+
+14) echo harry  //harry
+
+15) printf "this is the ball\h"   //this is the ball
+
+16) touch  harry.txt , touch Harry.txt ,hRarY.txt  //valid in linux
+   but this not standard way ,so not recommend because as beginner you will confuse ,but you have no this scenario that why i told
+
+17) top  //it will return top consume resource by processor (decending order)
+
+18) ps //return running processor
+
+19)ps -a  //all processor return
+
+
+when your computer work slow that time use this command
+
+20)GUI -if you want to remove proceesor then open eclipse click on X
+
+>top
+PID  user command
+1143       eclipse
+ |
+proccsor id
+
+>kill  1143 // remove  background processor
+
+
+21) vim //vim is a text editor
+  file ke content ko chsnge krne mai help krta hai
+
+>ls
+2.txt s6.txt harry.txt
+
+>vim harry.txt
+--> vim not found
+
+>sudo su //regular user to switch rool user
+
+>apt install vim   
+
+>vim harry.txt  //open text file in vm editor
+
+after open editor -if you want to insert /type in this editor then clikc "i" ,without "i" you can not write
+
+shubham i am so hi
+which is grat job
+
+>esc press means insert mode se hat chka hai ,now you can write anything
+>:wq  save and exit
+
+ ii) if you write gltise and you want not save
+then etc then :q!
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+        machine name
+          __|___
+         |    |
+Vboxuser@Ubantu
+|______|
+  |
+user_name
+
+/- root dir
+~ -home dir
+.. -go back
+-------------------------------
+$-regular user /normal user
+#-root user
+
+sudo su = $ --> #
+exit    = # --> $
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+User in Linux
+1)Regular user
+2)Root user
+3)service user
+
+1)Regular user --> home dir
+aap aapke home dir mai kuch bhi kr sakte hai  eg home/shubham  ,home/rushi
+
+let suppose we have three user U1 ,U2,U3
+         aap aapke home dir mai kuch bhi kr sakte hai   but dusre user ke dir mai nhi dekh sakte hai,jabtak vo user permission na de
+
+2)Root user -full system access
+     yeh kisibhi user ki home dir ko dekh sakta hai
+
+also called super user(admin)
+
+if you want to install software in home/shubham -you cant install software because user not have access to install software
+         if you want to access root user privilege temporary or permanently then use "sudo su" or "sudo" command
+
+sudo su -this is not recommended
+sudo -one line command(you can access root user privilege for single command)
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Absoute vs Relative path
+
+                                    /(root user)
+                     _____________________|____________________________
+                     |            |              |                |
+                    bin          etc            home             app
+                   __|___
+                   |    |
+                  f1    f2
+                     ____|__
+                     |     |
+                     f2    f02
+
+
+I am currently in f2 then I want to go f02
+>cd fo2      //relative path
+
+
+I I am in app and I want to go fo2
+>then we give absolute path
+   cd /bin/f2/fo2
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+In ubuntu "apt" he help se koi bhi software install kr sakte hai
+In redhat use "yum"
+
+whe you use first time sudo that time need password
+
+>sudo apt -get update
+iski website/API  se sarre sotware ftch krege
+                fetch list of software not actually download software
+
+
+>sudo apt -get upgrade
+now actually computer mai software install hoga
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+user permission   /we can restrict user
+
+probem -yek computer hoga ,yekhi OS haga usme 10-15 user login hote hsi
+         then if you want to retrict user1 not want to see user2 content then you can set  "user permission"
+
+>ls -l
+
+                  owner name      byfefault shubham group mai added
+                       |           |
+-rw-  r--   r--    shubham    shubham 1.txt
+|__|  |__|  |__|
+user  group  public(other) /not part of group (outside the world)
+
+devolper group = collection of user like shubhsm ,Rohit rushi ,tush
+
+r-read
+w-write
+e-execute
+
+I what to set permission likw who can read ,write ,execute
+
+google -->chmod calculator
+
+you can change the mode of file/folder
+
+       Owner      Group    Public
+4      Read ✅   Read ✅   Read ✅
+2      write✅   Write✅   write
+1      Execute ✅  Execute  Execute
+
+
+trick Read means 4
+      write means 2
+      execute means 1
+
+
+Linux permission
+
+     764    rwx rw- r--
+(4+4+1)7 ,(4+2)6 ,4
+
+
+✅ means 1
+||   means 0
+
+owner=111    group 110       public=100
+
+ 2 1 0  2  1 0  2 1 0
+2 2 2   2 2 2  2 2 2
+
+4+2+1     4+2    4
+7          6      4
+
+
+or
+101 means google ---> binary to decimal
+
+>chmod 734b1.txt
+
+>ls -l
+-rwx -wx r--

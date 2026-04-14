@@ -1,0 +1,67 @@
+📌 Important Directories (VERY IMPORTANT 🔥)
+•	What is /home? 
+•	What is /root? 
+•	What is /etc? 
+•	What is /var? 
+•	What is /tmp? 
+•	What is /bin and /sbin? 
+•	What is /usr? 
+•	What is /dev? 
+•	What is /proc? 
+👉 Common Interview Question:
+What happens if /var is full?
+
+🔹 1. What is /home?
+👉 Answer:
+“/home directory is used to store personal files of normal users.
+Each user gets a separate folder inside /home, like /home/user1.”
+________________________________________
+🔹 2. What is /root?
+👉 Answer:
+“/root is the home directory of the root user (admin).
+It is separate from /home for security reasons.”
+________________________________________
+🔹 3. What is /etc?
+👉 Answer:
+“/etc contains all system configuration files.
+For example, user details, network configuration, and service settings are stored here.”
+👉 (Example you can add)
+“Like /etc/passwd for user information.”
+________________________________________
+🔹 4. What is /var?
+👉 Answer:
+“/var stores variable data like logs, cache, and temporary application data.
+It keeps changing continuously.”
+👉 (Important line 🔥)
+“Log files are stored in /var/log.”
+________________________________________
+🔹 5. What is /tmp?
+👉 Answer:
+“/tmp is used to store temporary files created by applications.
+These files are usually deleted automatically after system reboot.”
+________________________________________
+🔹 6. What is /bin and /sbin?
+👉 Answer:
+“/bin contains essential commands used by all users, like ls, cp, mv.
+/sbin contains system-level commands used by root user, like reboot, shutdown.”
+👉 Short difference line:
+“/bin → normal users
+/sbin → admin/root user”
+________________________________________
+🔹 7. What is /usr?
+👉 Answer:
+“/usr contains user-installed applications, libraries, and programs.
+Most software and commands are stored here.”
+👉 (Example)
+“Like /usr/bin contains many commands.”
+________________________________________
+🔹 8. What is /dev?
+👉 Answer:
+“/dev contains device files that represent hardware like disk, keyboard, USB.
+In Linux, devices are treated as files.”
+________________________________________
+🔹 9. What is /proc?
+👉 Answer:
+“/proc is a virtual file system that contains real-time system and process information.
+It does not store actual files, but shows system data like CPU and memory usage.”
+

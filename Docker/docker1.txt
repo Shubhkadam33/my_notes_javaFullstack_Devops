@@ -1,0 +1,113 @@
+
+docker is containerization tool/ platform for developing , packaging and running application
+
+docker engine run image
+
+class -class is blueprint of obj
+obj -instance of obj
+----------------------------------------------------------------------------------------------------------------------------------------
+docker image is nothing but package (In this package which is need to run application that all thing like source code ,dependencies,lib ,config etc) ,docker image is blueprint of container
+
+container is a instance of image ,application run in container ,It will provide isolated env to us ,multiple container independent each other
+
+we can run multiple time image  means multiple instance of image(container)
+-------------------------------------------------------------------------------------------------------------------------------------------
+if want to run diff version of same application then we can achieve two way
+1)virtualization
+
+we need virtual box in that you can add two ubuntu machine and run diff version of application in diff machine
+2) docker- multiple version of same application run on diff container (you can use multiple container)
+
+
+after installation docker engine ,docker for ubantu -->if you want to use docker then docker must be running state
+
+we can see docker version
+>docker -v
+>docker ps
+
+>systemctl status/start/stop docker.service 
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+docker file -docker text file where we write instruction ,what we write instruction they do docker and on the basic of instruction they create docker image
+
+
+In vs code -install docker -it will help for docker file means it will suggest what you need to write)
+
+
+--------------------------------------------
+from node:20
+workDIR /myapp
+copy ..
+Run npm install
+CMD["npm" ,"start"]
+-----------------------------------
+
+from base image
+     |
+what is base image of this application like if react project then need nodejs ,pyhon project then base image ,java project -jdk
+without this image we can not run our application
+
+when we write base image Docker internally pull from docker hub
+
+base_image or base_latest   means latest version we use
+base_image:version   eg python:20   means 20 version use
+
+docker hub---->node --->copy version
+-----------------------------------------------------------------------------------------------------------------------------------------
+virtualize -we do run docker image in container ,but at this container is empty so we need tp create folder (working directory) so run our project there
+
+that why we set 
+workDIR /myapp       //Docker  create folder in container
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+then what to do next ?
+
+we need to copy source code ,supported file and paste into  the myapp dir
+
+current dir mai jitney bhi file hai vha working dir mai copy kro
+     |
+copy ..
+      |
+2nd . working dir ,you can also write "copy ./myapp" but you mension already we set working dir so there is no need to write again
+    
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+source file move krne ke baad then we nned to run our program 
+   but we remove node package that why we need this package
+
+without node module not run project
+
+Run npm install  //so node module aayega
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+Run npm start //notice -hme docker file ko use krkke image create krna hai ,hme thodina run krna hai
+
+we want when we run image that time execute  this command "run npm install " 
+   so write this command in diff way
+
+in the array form 
+CMD["npm","start"]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     

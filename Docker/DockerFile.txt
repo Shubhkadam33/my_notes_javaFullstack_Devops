@@ -1,0 +1,168 @@
+************************** Java *************************
+
+# Use Java image
+FROM openjdk:17
+
+# Set working directory
+WORKDIR /app
+
+# Copy Java file
+COPY Main.java .
+
+# Compile Java code
+RUN javac Main.java
+
+# Run Java program
+CMD ["java", "Main"]
+
+--------------------------------------------------------------------
+# Build Docker image
+docker build -t java-app .
+
+# Run container
+docker run java-app
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ ****************** Spring boot ***********************
+
+# Use official Java image
+FROM openjdk:17-jdk-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy jar file into container
+COPY target/attendance-system.jar app.jar
+
+# Run the application
+CMD ["java", "-jar", "app.jar"]
+
+------------------------------------------------------
+
+# Build jar first
+mvn clean package
+
+# Build Docker image
+docker build -t attendance-app .
+
+# Run container
+docker run -p 8080:8080 attendance-app
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+👉 Dockerfile = instructions to create your app image
+👉 FROM = base OS / environment
+👉 WORKDIR = inside container folder
+👉 COPY = move project files
+👉 RUN = install dependencies
+👉 CMD = how to start app
+
+
+🔥 Pro Tip (Interviewer may ask)
+👉 Why JAR file in Java?
+✔ Because Java first compiles → bytecode → packaged as .jar
+✔ Docker just runs it using:
+Bash
+java -jar app.jar
+
+---------------------------------------------------------------------------------------
+
+🎯 Simple Explanation (Interview Style)
+👉 FROM openjdk:17 → gives Java environment
+👉 COPY Main.java . → copies your code
+👉 RUN javac Main.java → compiles (creates bytecode .class)
+👉 CMD ["java", "Main"] → runs your program
+🔥 Important Concept (you asked before)
+✔ javac → compiler → converts .java → .class (bytecode)
+✔ java Main → JVM runs bytecode (JIT converts to machine code)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+***************** React******************
+
+FROM node:18
+
+WORKDIR /app
+
+COPY . .
+
+RUN npm install
+RUN npm run build
+
+CMD ["npm", "start"]
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*********************HTML******************
+
+FROM nginx:alpine  
+COPY . /usr/share/nginx/html  
+EXPOSE 80
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Build → Tag → Push → Pull → Run
+
+docker tag old-image-name new-image-name
+
+docker login
+👉 Enter your Docker Hub username & password
+
+
+docker push username/my-website:latest
+docker pull username/my-website:latest
+
+
+docker run -p 8080:80 username/my-website:latest
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+**************CPP****************
+
+# Use GCC compiler image
+FROM gcc:latest
+
+# Set working directory
+WORKDIR /app
+
+# Copy C++ file
+COPY main.cpp .
+
+# Compile the program
+RUN g++ main.cpp -o app
+
+# Run the executable
+CMD ["./app"]
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+****************C*************************
+# Use GCC image
+FROM gcc:latest
+
+# Set working directory
+WORKDIR /app
+
+# Copy C file
+COPY main.c .
+
+# Compile C program
+RUN gcc main.c -o app
+
+# Run program
+CMD ["./app"]
+
+-------------------------------------------------------------
+Converts C++ code → executable file
+
+| Language | Compiler | Command               |
+| -------- | -------- | --------------------- |
+| C        | gcc      | `gcc main.c -o app`   |
+| C++      | g++      | `g++ main.cpp -o app` |
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,347 @@
+🔹 1. Basic Kubernetes Theory Questions
+❓ Q1: What is Kubernetes?
+
+👉 Kubernetes is a container orchestration tool used to: 👉 पूर्ण शब्द:
+ऑर-केस-ट्रे-शन
+
+Deploy containers
+Manage containers
+Scale applications automatically
+
+👉 Example:
+If you run 10 Docker containers, Kubernetes manages them easily.
+
+
+❓ Q2: What is Minikube?
+
+👉 Minikube is a local Kubernetes cluster (runs on your laptop).
+
+👉 Used for:
+
+Practice
+Testing
+Learning Kubernetes
+
+
+❓ Q3: What is a Pod?
+
+👉 Pod = smallest unit in Kubernetes
+
+It contains 1 or more containers
+Containers share network & storage
+
+👉 Example:
+One Pod = one Node.js container
+
+
+❓ Q4: Difference between Pod and Container?
+
+| Pod                          | Container         |
+| ---------------------------- | ----------------- |
+| Kubernetes object            | Docker unit       |
+| Can have multiple containers | Single app        |
+| Managed by Kubernetes        | Managed by Docker |
+
+
+
+❓ Q5: What is Deployment?
+
+👉 Deployment is used to:
+
+Create Pods
+Update Pods
+Manage replicas
+
+👉 Example:
+kubectl create deployment myapp --image=nginx
+
+❓ Q6: What is Service?
+
+👉 Service = exposes your app to outside world
+
+Types:
+
+ClusterIP (default)
+NodePort
+LoadBalancer
+
+❓ Q7: What is ReplicaSet?
+
+👉 Ensures fixed number of Pods always running
+
+👉 Example:
+If 1 Pod crashes → new Pod is created automatically
+
+-------------------------------------------------------------------------------------------
+
+🔹 2. Practical Commands (VERY IMPORTANT 🔥)
+❓ Q8: How do you start Minikube?
+minikube start
+
+❓ Q9: Check cluster status
+kubectl cluster-info
+
+❓ Q10: Create a Deployment
+kubectl create deployment myapp --image=nginx
+
+❓ Q11: Check Pods
+kubectl get pods
+
+❓ Q12: Expose Deployment
+kubectl expose deployment myapp --type=NodePort --port=80
+
+❓ Q13: Access app in browser
+minikube service myapp
+
+❓ Q14: Scale application
+kubectl scale deployment myapp --replicas=3
+
+
+❓ Q15: Delete Deployment
+kubectl delete deployment myapp
+
+------------------------------------------------------------------------------------------
+
+🔹 3. Scenario-Based Questions (INTERVIEW FAVORITE 🚀)
+
+❓ Q16: One Pod is crashing repeatedly. What will you do?
+
+👉 Answer:
+
+1.Check logs
+kubectl logs <pod-name>
+
+2.Describe pod
+kubectl describe pod <pod-name>
+
+3.Check image / config issue
+
+
+❓ Q17: How do you update an application without downtime?
+
+👉 Use:
+
+Rolling updates (Deployment feature)
+kubectl set image deployment myapp nginx=nginx:latest
+
+
+❓ Q18: How do you check why Pod is not starting?
+
+👉 Steps:
+
+kubectl get pods
+kubectl describe pod
+kubectl logs
+
+
+❓ Q19: Your app is running but not accessible. Why?
+
+👉 Possible reasons:
+
+Service not created
+Wrong port
+NodePort not exposed
+Firewall issue
+
+
+❓ Q20: Difference between Deployment and StatefulSet?
+
+| Deployment           | StatefulSet        |
+| -------------------- | ------------------ |
+| Stateless apps       | Stateful apps      |
+| Random pod names     | Fixed names        |
+| No storage guarantee | Persistent storage |
+
+-------------------------------------------------------------------------------------------
+
+
+
+🔹 4. YAML-Based Questions (VERY IMPORTANT 🔥)
+❓ Q21: Simple Deployment YAML
+
+----------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+---------------------------------
+
+👉 Apply:
+
+kubectl apply -f deployment.yaml
+
+❓ Q22: Why YAML is used?
+
+👉 YAML is used to:
+
+Define Kubernetes objects
+Easy to read & manage
+
+
+-------------------------------------------------------------------------------------------
+
+🔹 5. Advanced (Fresher+ Level)
+❓ Q23: What is ConfigMap?
+
+👉 Used to store configuration data
+
+❓ Q24: What is Secret?
+
+👉 Used to store sensitive data
+Passwords
+API keys
+
+
+❓ Q25: What is Ingress?
+👉 Ingress = manage external access (HTTP/HTTPS)
+
+
+-------------------------------------------------------------------------------------------
+🔥 Final Interview Tip
+
+👉 If interviewer asks:
+“Do you have hands-on experience?”
+
+You say:
+✔️ “Yes, I have used Minikube to create deployments, expose services, scale applications, and debug pods using kubectl commands.”
+
+-------------------------------------------------------------------------------------------
+
+
+
+🔥 1. What is Kubernetes?
+
+👉 Kubernetes is a container orchestration platform used to deploy, manage, and scale containerized applications automatically.
+
+👉 Simple line:
+“Docker runs containers, Kubernetes manages them.”
+
+------------------------------------------------------------
+
+🔥 2. What is a Pod?
+
+👉 Pod is the smallest unit in Kubernetes.
+
+It contains one or more containers
+Containers share network & storage
+
+👉 Example:
+One Pod running an Nginx container
+
+
+---------------------------------------------------------
+🔥 3. What is a Node?
+
+👉 Node is a machine (VM or physical server) where Pods run.
+
+👉 Types:
+
+Master Node (controls cluster)
+Worker Node (runs Pods)
+---------------------------------------------------------------
+
+🔥 4. What is a Deployment?
+
+👉 Deployment is used to:
+
+Create Pods
+Update Pods
+Maintain desired number of Pods
+
+👉 Example:
+“If one Pod crashes, Deployment creates a new one automatically.”
+
+--------------------------------------------------------------------------------
+
+🔥 5. What is a Service?
+
+👉 Service exposes your application so users can access it.
+
+👉 Types:
+
+ClusterIP (internal)
+NodePort (external access via port)
+LoadBalancer (cloud-based)
+
+-----------------------------------------------------------------------
+
+🔥 6. What is ReplicaSet?
+
+👉 ReplicaSet ensures fixed number of Pods are always running.
+
+👉 Example:
+“If replicas = 3, Kubernetes always keeps 3 Pods alive.”
+
+--------------------------------------------------------------------------------
+
+🔥 7. Difference between Docker and Kubernetes?
+
+👉 Answer:
+
+Docker → creates and runs containers
+Kubernetes → manages multiple containers at scale
+
+👉 Simple:
+“Docker is for containerization, Kubernetes is for orchestration.”
+
+-------------------------------------------------------------------------------------------
+
+
+🔥 8. What is Minikube?
+
+👉 Minikube is a local Kubernetes cluster used for learning and testing.
+
+👉 Example:
+“I used Minikube to create deployments and services on my laptop.”
+
+---------------------------------------------------------------------------------------
+
+🔥 9. What is ConfigMap and Secret?
+
+👉 ConfigMap:
+
+Stores normal configuration data (like environment variables)
+
+👉 Secret:
+
+Stores sensitive data (like passwords, API keys)
+
+----------------------------------------------------------------------
+
+🔥 10. What is Rolling Update?
+
+👉 Rolling Update means:
+
+Updating application without downtime
+
+👉 Example:
+
+Old Pods are replaced gradually with new Pods
+
+-------------------------------------------------------------------------
+
+🎯 Bonus Interview Tip (VERY IMPORTANT)
+
+If interviewer asks:
+👉 “Explain Kubernetes in one line”
+
+✔️ Say:
+“Kubernetes helps in automating deployment, scaling, and management of containerized applications.”
+
+------------------------------------------------------------------------------------
+
+

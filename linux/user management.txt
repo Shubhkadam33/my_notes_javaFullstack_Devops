@@ -44,3 +44,955 @@ userdel -r
 
 userdel -f 
 >forefully delete user even user login currently 
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 1. Single command (one line root power)
+
+👉 Use: sudo
+sudo command
+
+👉 Example:
+
+sudo apt update
+sudo useradd Rahul
+
+👉 Meaning:
+
+You give root permission for ONLY that one command
+After command finishes → normal user again
+
+👉 Simple understanding:
+👉 sudo = temporary power (1 line only)
+
+---------------------------------------------------------------------
+🔹 2. Multiple commands (many lines root power)
+
+👉 Use: sudo su OR su -
+
+Option 1:
+sudo su
+
+
+Option 2:
+su -
+
+
+👉 After this:
+
+You become root user
+You can run multiple commands without sudo
+
+👉 Example:
+
+sudo su
+useradd rahul
+passwd rahul
+groupadd dev
+
+
+👉 Simple understanding:
+👉 sudo su = full power (multiple commands)
+
+-------------------------------------------------------------
+
+
+
+🔹 1. Switch from one user to another user
+
+👉 Command:
+su - username
+
+👉 Example:
+su - shubham
+
+
+
+👉 What happens:
+
+You switch to another user
+It asks for that user’s password
+
+👉 Shortcut (become root user):
+sudo su
+
+------------------------------------------------
+🔹 2. Change username
+
+👉 Command:
+sudo usermod -l newname oldname
+
+👉 Example:
+sudo usermod -l shubham123 shubham
+
+
+👉 Important:
+
+User must NOT be logged in while changing
+Only username changes (home folder stays same unless you rename it)
+
+👉 To rename home directory also:
+sudo usermod -d /home/newname -m newname
+
+----------------------------------------------------------------------------
+
+🔹 3. Add (create) a new user
+
+👉 Command:
+sudo useradd username
+
+👉 Example:
+sudo useradd Rahul
+
+👉 Set password:
+sudo passwd Rahul
+
+
+
+👉 Better way (interactive):
+sudo adduser Rahul
+
+👉 It will ask:
+
+Password
+Full name
+Other details
+
+
+------------------------------------------------------------------------------------
+
+🔹 4. Create a group
+
+👉 Command:
+sudo groupadd groupname
+
+
+👉 Example:
+sudo groupadd developers
+
+--------------------------------------------------
+
+🔹 5. Add user to a group
+
+👉 Command:
+sudo usermod -aG groupname username
+
+👉 Example:
+sudo usermod -aG developers rahul
+
+👉 Important:
+-a = append (don’t remove from other groups)
+-G = group
+-----------------------------------------------------
+
+🔹 6. Check user groups (important for interview)
+
+groups username
+
+👉 Example:
+groups Rahul
+
+-----------------------------------------------------------------
+
+🔹 Real-life scenario (INTERVIEW STYLE)
+
+👉 “We have a new developer joining”
+
+Steps:
+
+1.eate user
+sudo adduser dev1
+
+2.create group
+sudo groupadd developers
+
+3.Add user to group
+sudo usermod -aG developers dev1
+
+4.Switch user to test
+su - dev1
+
+-------------------------------------------------------------------------
+
+🔹 Quick Memory Trick (VERY IMPORTANT)
+
+👉 User = person
+👉 Group = team
+
+useradd → new person
+groupadd → new team
+usermod -aG → add person to team
+su - → switch person
+🔹 Interview Cross Questions (they WILL ask)
+
+👉 Q: Difference between useradd and adduser
+✔️ useradd = basic (no prompts)
+✔️ adduser = interactive (easy)
+
+👉 Q: Why use -aG?
+✔️ To append group without removing existing groups
+
+👉 Q: What if you don’t use -a?
+❌ User removed from other groups
+
+--------------------------------------------------------------------
+🔹 Real-life scenario (very important)
+
+👉 Suppose:
+You just want to install package
+
+✔️ Use:
+sudo apt install nginx
+
+
+👉 Suppose:
+You are doing admin work (many steps)
+
+✔️ Use:
+sudo su
+
+---------------------------------------------------------------
+Interview tricky question
+
+👉 Q: Which is safer?
+
+✔️ Answer:
+👉 sudo is safer
+Because it gives limited access (one command only)
+---------------------------------------------------------------
+🔹 1. How many users are logged in (currently active)
+✅ Command:
+who
+
+👉 Output example:
+
+rahul   pts/0   10:00
+shubham pts/1   10:05
+
+👉 Meaning:
+2 users are logged in
+
+-------------------------------------------------------------------
+
+✅ Count users (number only):
+who | wc -l
+
+👉 Output:
+2
+
+👉 ✔️ This is best for interview answer
+---------------------------------------------
+
+✅ Alternative:
+users
+
+👉 Output:
+rahul shubham
+
+--------------------------------------------
+🔹 2. How many users exist in system (important extra)
+
+👉 All users are stored in:
+
+/etc/passwd
+
+👉 Count:
+
+cat /etc/passwd | wc -l
+
+-----------------------------------------------
+
+🔹 4. Check groups of a specific user
+
+groups username
+
+👉 Example:
+groups Rahul
+
+
+----------------------------------------------------------------
+🔹 Quick Memory Trick
+
+👉 who = current users
+👉 /etc/passwd = all users
+👉 /etc/group = all groups
+
+-----------------------------------------------------------
+🔹 Interview cross questions
+
+👉 Q: Difference between who and /etc/passwd
+✔️ who → currently logged in users
+✔️ /etc/passwd → all users in system
+
+👉 Q: Where are groups stored?
+✔️ /etc/group
+----------------------------------------------------------------
+
+I’ll give you easy → medium → slightly advanced scenarios with how you should answer in interview style 👇
+
+
+🔹 1. New Developer Joining (User + Group Scenario)
+
+👉 Scenario:
+A new developer joined your team. You need to give access.
+
+👉 Your Answer:
+
+Create user
+Create group
+Add user to group
+
+sudo adduser dev1
+sudo groupadd developers
+sudo usermod -aG developers dev1
+
+👉 Extra (impress interviewer):
+👉 “This helps in managing permissions at group level instead of individual users.”
+
+--------------------------------------------------------------------------------------
+🔹 2. Permission Denied Issue
+
+👉 Scenario:
+User says: “I cannot access a file”
+
+👉 Your Answer Steps:
+
+1.Check file permission
+ls -l file.txt
+
+2.Check ownership
+
+3.Fix permission
+chmod 755 file.txt
+
+or change owner:
+chown user:group file.txt
+
+👉 Interview Tip:
+👉 Always say: “First I will check, then fix”
+
+--------------------------------------------------------------------------------------
+🔹 3. Disk Full Issue 🚨
+
+👉 Scenario:
+Server disk is full
+
+👉 Your Answer:
+
+1.Check disk usage
+df -h
+
+2.Check large files
+du -sh *
+
+3.Clean logs
+rm -rf /var/log/*.log
+
+👉 Extra:
+👉 “We can also rotate logs using logrotate”
+
+-----------------------------------------------------------------------------------------
+🔹 4. Service Not Running (Production Issue)
+
+👉 Scenario:
+Website is down
+
+👉 Your Answer:
+
+1.Check service status
+systemctl status nginx
+
+2.Start service
+systemctl start nginx
+
+3.Enable on boot
+systemctl enable nginx
+
+👉 Extra:
+👉 “Also check logs in /var/log/ for errors”
+------------------------------------------------------------------------------------------
+
+🔹 5. Multiple Commands as Root
+
+👉 Scenario:
+You need to perform multiple admin tasks
+
+👉 Your Answer:
+sudo su
+
+👉 Then:
+useradd test
+passwd test
+
+👉 Add:
+👉 “For single command I use sudo, for multiple tasks I use sudo su”
+-----------------------------------------------------------------------------------------
+
+🔹 6. Check Who Logged Into Server
+
+👉 Scenario:
+Security check — who is using server
+
+👉 Answer:
+
+who
+who | wc -l
+
+👉 Extra:
+👉 “We can also use last to check login history”
+
+----------------------------------------------------------------------------------------
+
+🔹 7. Application Deployment Basic (Very Important)
+
+👉 Scenario:
+Deploy a web app
+
+👉 Your Answer:
+
+1.Install server
+sudo apt install nginx
+
+2.Start service
+systemctl start nginx
+
+3.Place code in:
+/var/www/html
+
+👉 Extra:
+👉 “We can automate this using CI/CD tools like Jenkins”
+
+-----------------------------------------------------------------------------------------
+
+🔹 8. SSH Connection Issue
+
+👉 Scenario:
+Cannot connect to server
+
+👉 Steps:
+
+1.Check SSH service
+systemctl status ssh
+
+2.Start SSH
+systemctl start ssh
+
+3.Check port (default 22)
+
+👉 Extra:
+👉 “Also check firewall rules”
+-----------------------------------------------------------------------------------------
+
+🔹 9. Backup Scenario
+
+👉 Scenario:
+Take backup of important data
+
+👉 Answer:
+tar -cvf backup.tar /data
+
+👉 Restore:
+tar -xvf backup.tar
+----------------------------------------------------------------------------------------
+
+🔹 10. CPU High Usage 🚨
+
+👉 Scenario:
+Server is slow
+
+👉 Answer:
+top
+or
+htop
+
+👉 Kill process:
+
+kill -9 PID
+
+
+👉 htop is not installed by default
+Install:
+
+sudo apt install htop
+
+
+🔹 One-line memory trick:
+👉 top = basic task manager
+👉 htop = advanced task manager
+
+Interview cross question
+
+👉 Q: Which is better?
+✔️ htop (more user-friendly)
+
+👉 Q: Why use top?
+✔️ Already available in all Linux systems
+
+
+👉 What it shows:
+
+CPU usage
+Memory (RAM)
+Running processes
+PID (process ID)
+
+👉 Simple understanding:
+👉 top = live view of system processes
+
+🔹 Example (what you see)
+PID   USER   CPU%   MEM%   COMMAND
+1234  root    20%    5%    nginx
+2345  user    10%    2%    chrome
+
+👉 Meaning:
+
+Which process is using more CPU
+Which process is slowing system
+
+🔹 What is htop?
+👉 htop = Advanced + user-friendly version of top
+
+🔹 What is top?
+👉 top = Task manager of Linux (basic)
+
+
+| Feature       | top    | htop      |
+| ------------- | ------ | --------- |
+| UI            | Simple | Colorful  |
+| Mouse support | ❌ No   | ✅ Yes     |
+| Easy to use   | ❌      | ✅         |
+| Kill process  | Manual | Easy (F9) |
+
+
+------------------------------------------------------------------------
+
+👉 kill -9 = force stop immediately
+
+🔹 Why use it?
+👉 When a process:
+
+is stuck / hanging
+not responding
+consuming high CPU
+
+🔹 Real-life scenario
+
+👉 “Server is slow”
+
+Check process:
+top
+Find high CPU PID:
+PID = 1234
+Kill process:
+kill -9 1234
+
+
+👉 “First I try kill PID (graceful stop).
+If the process is still not responding, then I use kill -9 PID to forcefully terminate it.”
+
+👉 kill = polite request
+👉 kill -9 = force action
+
+
+-------------------------------------------------------------------------------------------
+
+🔹 1. kill (polite request) → WHEN to use?
+
+👉 Use in normal situations
+
+✅ Scenario 1: Stopping application safely
+
+👉 Example: Web server (nginx, app server)
+kill 1234
+
+👉 Why?
+App can save logs
+Close connections properly
+✅ Scenario 2: Database process
+---------------------------------------
+👉 Example: MySQL / PostgreSQL
+
+👉 NEVER use kill -9 first ❌
+
+✔️ Use:
+kill PID
+
+👉 Why?
+Database needs to save data
+Prevent data corruption
+
+---------------------------------------------------
+✅ Scenario 3: Script running in background
+
+👉 Example: backup script
+
+✔️ Use:
+kill PID
+
+👉 Script can finish current step safely
+-----------------------------------------------------------------------
+
+🔹 2. kill -9 (force action) → WHEN to use?
+👉 Use in emergency / stuck situations
+
+🚨 Scenario 1: Process is hung (not responding)
+
+👉 Example:
+App frozen
+CPU 100%
+
+✔️ Use:
+
+kill -9 PID
+-------------------------------------------
+🚨 Scenario 2: kill is not working
+
+👉 First try:
+kill PID
+
+👉 If still running ❌
+
+✔️ Then:
+kill -9 PID
+
+-------------------------------------------------
+🚨 Scenario 3: Server performance issue
+
+👉 Example:
+One process using too much CPU/RAM
+
+✔️ Immediate action:
+kill -9 PID
+
+---------------------------------------------------------
+🔹 Real Interview Answer 🎯
+
+👉 “In normal scenarios like stopping applications or databases, I use kill PID (graceful termination).
+If the process is unresponsive or stuck, then I use kill -9 PID as a last option to forcefully terminate it.”
+
+🔹 Simple Memory Table
+
+| Situation            | Command            |
+| -------------------- | ------------------ |
+| Normal stop          | `kill PID` ✅       |
+| Safe shutdown needed | `kill PID` ✅       |
+| Process stuck        | `kill -9 PID` ❌➡️✅ |
+| High CPU emergency   | `kill -9 PID`      |
+
+
+
+-----------------------------------------------------------------------------------------
+
+🔹 What is chmod?
+
+👉 chmod = change permissions of file/folder
+
+chmod permissions filename
+
+👉 Permissions control:
+Read (r)
+Write (w)
+Execute (x)
+
+✅ Scenario 1: Script not running
+
+👉 Problem:
+You created a shell script but it’s not executing ❌
+
+./script.sh
+
+👉 Error:
+Permission denied
+
+👉 Solution:
+chmod +x script.sh
+
+👉 Meaning:
+Give execute permission
+
+✔️ Now script runs ✅
+
+---------------------------------------------------------
+
+✅ Scenario 2: File access issue (Permission denied)
+
+👉 Problem:
+User cannot read/write file
+
+👉 Solution:
+
+chmod 755 file.txt
+
+👉 Meaning:
+
+Owner → full access
+Others → read + execute
+
+----------------------------------------------------------------------------
+
+✅ Scenario 3: Secure file (important data)
+
+👉 Example:
+Password file, config file
+
+👉 Solution:
+chmod 600 file.txt
+
+👉 Meaning:
+
+Only owner can read/write
+Others → no access ❌
+
+✔️ Used for security
+
+
+-----------------------------------------------------------------
+
+✅ Scenario 4: Shared folder (team access)
+
+👉 Problem:
+Multiple users need access
+
+👉 Solution:
+chmod 770 project/
+
+👉 Meaning:
+Owner + group → full access
+Others → no access
+
+✔️ Used in DevOps teams
+
+
+---------------------------------------------------------------------------------
+
+🔹 Symbolic vs Numeric (important)
+
+👉 1. Symbolic mode (+x, +r, etc.)
+chmod +x file.sh
+
+👉 Use when:
+You want to add/remove specific permission
+
+👉 2. Numeric mode (755, 644)
+chmod 755 file.sh
+
+👉 Use when:
+You want to set full permission in one step
+
+-----------------------------------------------------------------
+
+🔹 Common Permission Values (must remember)
+
+| Number | Meaning                           |
+| ------ | --------------------------------- |
+| 777    | Full access to all ❌ (not safe)   |
+| 755    | Owner full, others read/execute ✅ |
+| 644    | Owner write, others read ✅        |
+| 600    | Only owner access 🔒              |
+
+
+🔹 Interview Perfect Answer 🎯
+
+👉 “We use chmod to change file permissions.
+For example, if a script is not executable, we use chmod +x.
+If we want to control access for users or groups, we use numeric permissions like 755 or 600 depending on security requirements.”
+
+
+-----------------------------------------------------------------------------------
+
+🔥 Bonus (Impress interviewer)
+
+👉 Always combine with:
+
+chown → change owner
+groups → manage access
+
+
+
+🔹 What is chown?
+
+👉 chown = change owner of file or directory
+chown user:group filename
+
+🔹 Simple Meaning
+👉 Every file has:
+
+Owner (user)
+Group (team)
+
+👉 chown is used to change who owns the file
+
+🔹 Basic Examples
+✅ Change owner only
+chown rahul file.txt
+
+👉 Now:
+
+Owner = rahul
+✅ Change owner + group
+chown rahul:developers file.txt
+
+👉 Now:
+
+Owner = rahul
+Group = developers
+
+------------------------------------------------------
+🔹 When do we use chown? (Real Scenarios)
+✅ Scenario 1: Permission denied error
+
+👉 Problem:
+User cannot access file
+
+👉 Solution:
+chown rahul file.txt
+
+👉 Now user can access
+
+-----------------------------------------------------------------------
+✅ Scenario 2: Web server access (VERY IMPORTANT 🔥)
+
+👉 Example:
+Website files in:
+/var/www/html
+
+👉 Web server (like nginx/apache) needs access
+
+👉 Solution:
+chown -R www-data:www-data /var/www/html
+
+👉 Meaning:
+Give ownership to web server user
+
+------------------------------------------------------------------------
+✅ Scenario 3: After copying files as root
+
+👉 Problem:
+Files created by root
+Normal user cannot edit ❌
+
+👉 Solution:
+chown rahul file.txt
+
+----------------------------------------------------------------------------
+✅ Scenario 4: Team project (group access)
+
+👉 Solution:
+chown rahul:developers project/
+
+👉 Team (group) can work together
+
+🔹 Important Option
+👉 -R (recursive)
+chown -R rahul:developers folder/
+---------------------------------------------------------------
+
+👉 Meaning:
+Apply to all files inside folder
+
+🔹 Difference: chmod vs chown (INTERVIEW)
+
+| Command | Purpose            |
+| ------- | ------------------ |
+| chmod   | Change permissions |
+| chown   | Change ownership   |
+
+
+
+---------------------------------------------------------------------------------------
+
+🔹 1. Delete a User
+
+👉 Command:
+sudo userdel username
+
+👉 Example:
+sudo userdel rahul
+
+👉 What happens:
+User is removed ❌
+But home directory remains ⚠️
+
+-------------------------------------------------------------
+🔹 Delete user + home directory
+
+👉 Command:
+sudo userdel -r username
+
+👉 Example:
+sudo userdel -r rahul
+
+👉 ✔️ Removes:
+User
+Home directory (/home/rahul)
+Mail files
+
+--------------------------------------------------------------------
+🔹 When do we delete a user? (Scenario)
+✅ Scenario:
+👉 Employee left company
+
+✔️ Steps:
+sudo userdel -r dev1
+
+👉 Interview Tip:
+👉 “We remove user to maintain security and avoid unauthorized access.”
+
+------------------------------------------------------------------------------------------
+
+🔹 2. Delete a Group
+
+👉 Command:
+sudo groupdel groupname
+
+👉 Example:
+sudo groupdel developers
+
+
+🔹 Important Rule ⚠️
+👉 Group must NOT be:
+Primary group of any user ❌
+
+👉 Otherwise error comes
+
+
+-----------------------
+
+🔹 When do we delete a group? (Scenario)
+✅ Scenario:
+👉 Project completed, group no longer needed
+
+✔️ Steps:
+sudo groupdel project_team
+
+-----------------------------------------------------
+
+🔹 Check before deleting (Best Practice)
+
+👉 Check user:
+id username
+
+👉 Check group:
+cat /etc/group
+
+----------------------------------------------------------
+
+🔹 Real Interview Answer 🎯
+
+👉 “To delete a user, we use userdel. If we want to remove the home directory also, we use userdel -r.
+To delete a group, we use groupdel, but we must ensure it is not assigned as a primary group to any user.”
+
+🔹 Quick Memory Trick
+👉 userdel → delete user
+👉 userdel -r → delete user + data
+👉 groupdel → delete group
+
+---------------------------------------------------
+🔥 Common Interview Cross Question
+
+👉 Q: What happens if you don’t use -r?
+✔️ Home directory remains
+
+👉 Q: Can we delete group anytime?
+❌ No → must not be primary group

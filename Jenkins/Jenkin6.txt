@@ -1,0 +1,4 @@
+Jenkin in vagrant
+
+username -ShubhamAdmin
+pass - ShubhamAdmin123
